@@ -110,12 +110,33 @@ pipeline {
     }
 
     stage('Build Docker Image') {
-      steps { sh 'docker build --target runtime -t $IMAGE:$BUILD_NUMBER .' }
+      steps { sh 'docker build --target runtime -t $IMAGE:runtime .' }
     }
   }
 
   post {
     success { echo 'Pipeline succeeded' }
     failure { echo 'Pipeline FAILED' }
+    // tell the analyzer about every build (see analyzer README, section 4)
+    always {
+      script {
+        try {                       // the hook must never change the build result
+          withEnv(["BUILD_RESULT=${currentBuild.currentResult}"]) {
+            withCredentials([string(credentialsId: 'analyzer-webhook-token', variable: 'HOOK')]) {
+              sh '''
+                set +x
+                FP="$(git rev-parse HEAD 2>/dev/null)-$(git diff HEAD 2>/dev/null | sha1sum | cut -c1-12)"
+                curl -s -m 10 -X POST "http://host.docker.internal:8000/api/webhooks/jenkins" \
+                  -H "Content-Type: application/json" -H "X-Webhook-Token: $HOOK" \
+                  -d "{\\"job\\":\\"$JOB_NAME\\",\\"build\\":\\"$BUILD_NUMBER\\",\\"result\\":\\"$BUILD_RESULT\\",\\"commit\\":\\"$GIT_COMMIT\\",\\"fingerprint\\":\\"$FP\\",\\"branch\\":\\"$GIT_BRANCH\\",\\"url\\":\\"$BUILD_URL\\"}" \
+                  || echo "Analyzer not reachable (build result is not affected)"
+              '''
+            }
+          }
+        } catch (err) {
+          echo "Analyzer hook skipped: ${err}"
+        }
+      }
+    }
   }
 }
