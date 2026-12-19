@@ -30,7 +30,7 @@ const MODES = {
   be_js_ref: () => append("build.js", "\nrenderPage(html);\n"),
   be_py_paren: () => sub("py/app.py", "return a + b", "return (a + b"),
   be_py_indent: () => sub("py/app.py", "def multiply(a, b):\n    return a * b", "def multiply(a, b):\nreturn a * b"),
-  be_docker_typo: () => sub("Dockerfile", "RUN npm test", "RUNN npm test"),
+  be_docker_typo: () => sub("Dockerfile", "RUN npm run build", "RUNN npm run build"),
   // ---- dependency problems ----
   dc_npm_etarget: () => pkg((p) => { p.dependencies = { "left-pad": "99.9.9" }; }),
   dc_npm_404: () => pkg((p) => { p.dependencies = { "not-a-real-package-xyz-123": "1.0.0" }; }),

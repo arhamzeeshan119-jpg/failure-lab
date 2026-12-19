@@ -44,7 +44,10 @@ pipeline {
     ], description: 'Which failure to produce. "none" = a normal passing build.')
   }
 
-  options { timeout(time: 25, unit: 'MINUTES') }
+  options {
+    timeout(time: 25, unit: 'MINUTES')
+    buildDiscarder(logRotator(numToKeepStr: '50'))
+  }
 
   environment { IMAGE = 'failure-lab' }
 
@@ -91,7 +94,7 @@ pipeline {
     }
 
     stage('Node Test') {
-      steps { sh 'docker build --target node-test -t $IMAGE:node-test .' }
+      steps { sh 'docker build --build-arg RUN_ID=$BUILD_NUMBER --target node-test -t $IMAGE:node-test .' }
     }
 
     stage('Node Build') {
@@ -103,7 +106,7 @@ pipeline {
     }
 
     stage('Python Test') {
-      steps { sh 'docker build --target py-test -t $IMAGE:py-test .' }
+      steps { sh 'docker build --build-arg RUN_ID=$BUILD_NUMBER --target py-test -t $IMAGE:py-test .' }
     }
 
     stage('Build Docker Image') {
