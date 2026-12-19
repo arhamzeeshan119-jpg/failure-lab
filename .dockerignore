@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+Jenkinsfile
+inject.js
+modes.json
+collect_logs.py
+selftest.py
+README.md
+logs

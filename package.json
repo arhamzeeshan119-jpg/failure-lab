@@ -1,0 +1,19 @@
+{
+  "name": "failure-lab",
+  "version": "1.0.0",
+  "description": "Project that produces many different CI failures for log collection",
+  "main": "build.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "jest",
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "tf_js_add": {
+    "label": "test_failure",
+    "desc": "add() subtracts instead of adding",
+    "expect": "Expected: 5",
+    "local": true
+  },
+  "tf_js_multiply": {
+    "label": "test_failure",
+    "desc": "multiply() adds instead of multiplying",
+    "expect": "Expected: 20",
+    "local": true
+  },
+  "tf_js_even": {
+    "label": "test_failure",
+    "desc": "isEven() logic inverted",
+    "expect": "Expected: true",
+    "local": true
+  },
+  "tf_js_evens": {
+    "label": "test_failure",
+    "desc": "evens() returns odd numbers (toEqual mismatch)",
+    "expect": "toEqual",
+    "local": true
+  },
+  "tf_js_throws": {
+    "label": "test_failure",
+    "desc": "divide() no longer throws on zero",
+    "expect": "did not throw",
+    "local": true
+  },
+  "tf_py_assert": {
+    "label": "test_failure",
+    "desc": "Python add() subtracts",
+    "expect": "assert",
+    "local": true
+  },
+  "tf_py_exception": {
+    "label": "test_failure",
+    "desc": "Python divide() raises ZeroDivisionError instead of ValueError",
+    "expect": "ZeroDivisionError",
+    "local": true
+  },
+  "be_js_paren": {
+    "label": "build_error",
+    "desc": "missing closing bracket in build.js",
+    "expect": "SyntaxError",
+    "local": true
+  },
+  "be_js_end": {
+    "label": "build_error",
+    "desc": "unterminated block in build.js",
+    "expect": "SyntaxError",
+    "local": true
+  },
+  "be_js_token": {
+    "label": "build_error",
+    "desc": "invalid statement in build.js",
+    "expect": "SyntaxError",
+    "local": true
+  },
+  "be_js_ref": {
+    "label": "build_error",
+    "desc": "undefined function called in build.js",
+    "expect": "ReferenceError",
+    "local": true
+  },
+  "be_py_paren": {
+    "label": "build_error",
+    "desc": "unclosed parenthesis in app.py",
+    "expect": "SyntaxError",
+    "local": true
+  },
+  "be_py_indent": {
+    "label": "build_error",
+    "desc": "bad indentation in app.py",
+    "expect": "IndentationError",
+    "local": true
+  },
+  "be_docker_typo": {
+    "label": "build_error",
+    "desc": "typo in Dockerfile instruction",
+    "expect": "unknown instruction",
+    "local": false
+  },
+  "dc_npm_etarget": {
+    "label": "dependency_conflict",
+    "desc": "npm package version that does not exist",
+    "expect": "ETARGET",
+    "local": true
+  },
+  "dc_npm_404": {
+    "label": "dependency_conflict",
+    "desc": "npm package that does not exist",
+    "expect": "E404",
+    "local": true
+  },
+  "dc_npm_eresolve": {
+    "label": "dependency_conflict",
+    "desc": "react 18 with a react-16-only package",
+    "expect": "ERESOLVE",
+    "local": true
+  },
+  "dc_pip_nodist": {
+    "label": "dependency_conflict",
+    "desc": "pip package that does not exist",
+    "expect": "No matching distribution",
+    "local": true
+  },
+  "dc_pip_badver": {
+    "label": "dependency_conflict",
+    "desc": "pip package version that does not exist",
+    "expect": "Could not find a version",
+    "local": true
+  },
+  "dc_pip_conflict": {
+    "label": "dependency_conflict",
+    "desc": "pip packages with conflicting requirements",
+    "expect": "conflicting dependencies",
+    "local": true
+  },
+  "dc_py_module": {
+    "label": "dependency_conflict",
+    "desc": "Python import of a package that is not in requirements.txt",
+    "expect": "ModuleNotFoundError",
+    "local": true
+  },
+  "dc_node_module": {
+    "label": "dependency_conflict",
+    "desc": "Node require of a module that is not installed",
+    "expect": "Cannot find module",
+    "local": true
+  },
+  "ft_js_random": {
+    "label": "flaky_test",
+    "desc": "Math.random() decides the result",
+    "expect": "toBeGreaterThan",
+    "local": true
+  },
+  "ft_js_timing": {
+    "label": "flaky_test",
+    "desc": "random delay vs a 50 ms limit",
+    "expect": "toBeLessThan",
+    "local": true
+  },
+  "ft_js_clock": {
+    "label": "flaky_test",
+    "desc": "result depends on the current second",
+    "expect": "Expected: 0",
+    "local": true
+  },
+  "ft_py_random": {
+    "label": "flaky_test",
+    "desc": "random.random() decides the result",
+    "expect": "assert",
+    "local": true
+  },
+  "ft_py_timing": {
+    "label": "flaky_test",
+    "desc": "random sleep vs a 50 ms limit",
+    "expect": "assert",
+    "local": true
+  },
+  "inf_dns": {
+    "label": "infrastructure_issue",
+    "desc": "curl to a host that does not exist",
+    "expect": "Could not resolve host",
+    "local": true
+  },
+  "inf_conn_timeout": {
+    "label": "infrastructure_issue",
+    "desc": "curl to an unroutable address",
+    "expect": "timed out",
+    "local": false
+  },
+  "inf_conn_refused": {
+    "label": "infrastructure_issue",
+    "desc": "curl to a closed local port",
+    "expect": "Failed to connect",
+    "local": true
+  },
+  "inf_tool_missing": {
+    "label": "infrastructure_issue",
+    "desc": "command that is not installed",
+    "expect": "not found",
+    "local": true
+  },
+  "inf_credentials": {
+    "label": "infrastructure_issue",
+    "desc": "Jenkins credential that does not exist",
+    "expect": "Could not find credentials",
+    "local": false
+  },
+  "inf_stage_timeout": {
+    "label": "infrastructure_issue",
+    "desc": "step that exceeds the stage timeout",
+    "expect": "Timeout has been exceeded",
+    "local": false
+  },
+  "inf_node_heap": {
+    "label": "infrastructure_issue",
+    "desc": "Node.js heap out of memory",
+    "expect": "heap out of memory",
+    "local": false
+  },
+  "inf_container_oom": {
+    "label": "infrastructure_issue",
+    "desc": "container killed for exceeding its memory limit",
+    "expect": "137",
+    "local": false
+  },
+  "inf_registry": {
+    "label": "infrastructure_issue",
+    "desc": "npm registry unreachable during install",
+    "expect": "ECONNREFUSED",
+    "local": false
+  },
+  "inf_bad_image": {
+    "label": "infrastructure_issue",
+    "desc": "Docker base image tag that does not exist",
+    "expect": "not found",
+    "local": false
+  }
+}
