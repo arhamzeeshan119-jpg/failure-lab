@@ -93,18 +93,29 @@ def main():
         collect(a, plan, results, saved, w, meta)
     except KeyboardInterrupt:
         print("\nStopped by Ctrl+C. Logs saved so far are kept.")
+    except SystemExit as e:
+        print(e)
     finally:
         finish(a, results, saved, meta)
 
 
 def collect(a, plan, results, saved, w, meta):
+    bad_in_a_row = [0]
     for i, mode in enumerate(plan, 1):
         label = MODES[mode]["label"]
         n, res, log = run_build(a, mode)
         path = ""
         if log and ("inject: pattern not found" in log or "Unknown FAILURE_MODE" in log):
             res = "BAD_INJECT"        # the failure was not applied correctly: never save it under a label
-        if res not in ("SUCCESS", "BAD_INJECT") and log:
+        elif log and ("GitException" in log or "[Pipeline] Start of Pipeline" not in log):
+            res = "BAD_SCM"           # Jenkins could not even fetch the repo (network down): not a real example of this mode
+        if res in ("BAD_INJECT", "BAD_SCM"):
+            bad_in_a_row[0] += 1
+            if bad_in_a_row[0] >= 3:
+                raise SystemExit("\n3 broken builds in a row (network or GitHub problem?). Stopping. Check: docker exec jenkins curl -sI https://github.com")
+        else:
+            bad_in_a_row[0] = 0
+        if res not in ("SUCCESS", "BAD_INJECT", "BAD_SCM") and log:
             os.makedirs(os.path.join(a.out, label), exist_ok=True)
             path = os.path.join(a.out, label, f"{mode}__b{n}.txt")
             open(path, "w", encoding="utf-8").write(log)
